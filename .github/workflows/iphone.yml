@@ -1,0 +1,38 @@
+name: iPhone build and test
+on:
+  push:
+    paths:
+      - 'ios/**'
+      - 'app/src/main/assets/**'
+      - '.github/workflows/iphone.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  iphone:
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build for iPhone
+        run: |
+          xcodebuild -project ios/Formlog.xcodeproj -scheme Formlog \
+            -configuration Release -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO build
+      - name: Run workout test on iPhone Simulator
+        run: |
+          device=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; print(next(d["udid"] for runtime,ds in sorted(json.load(sys.stdin)["devices"].items(),reverse=True) if ".iOS-" in runtime for d in ds if d["name"].startswith("iPhone")))')
+          xcrun simctl boot "$device"
+          xcodebuild -project ios/Formlog.xcodeproj -scheme Formlog \
+            -destination "platform=iOS Simulator,id=$device" -parallel-testing-enabled NO \
+            -derivedDataPath "$RUNNER_TEMP/formlog" -resultBundlePath "$RUNNER_TEMP/tests.xcresult" test
+      - name: Package simulator build
+        run: ditto -c -k --keepParent "$RUNNER_TEMP/formlog/Build/Products/Debug-iphonesimulator/Formlog.app" Formlog-iPhone-Simulator.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Formlog-iPhone-Simulator
+          path: Formlog-iPhone-Simulator.zip
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: iPhone-test-results
+          path: ${{ runner.temp }}/tests.xcresult

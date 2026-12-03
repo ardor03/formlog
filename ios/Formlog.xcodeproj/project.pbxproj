@@ -1,0 +1,288 @@
+// !$*UTF8*$!
+{
+	"archiveVersion" = "1";
+	"classes" = {
+	};
+	"objectVersion" = "56";
+	"objects" = {
+		"BC29F9D0731BC91B321F5BEC" = {
+			"isa" = "PBXFileReference";
+			"explicitFileType" = "wrapper.application";
+			"path" = "Formlog.app";
+			"sourceTree" = "BUILT_PRODUCTS_DIR";
+			"includeInIndex" = "0";
+		};
+		"0D14A5D4DC2854E5A838D821" = {
+			"isa" = "PBXFileReference";
+			"explicitFileType" = "wrapper.cfbundle";
+			"path" = "FormlogUITests.xctest";
+			"sourceTree" = "BUILT_PRODUCTS_DIR";
+			"includeInIndex" = "0";
+		};
+		"A96A6AAD3F67AD65ADC2D232" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "FormlogApp.swift";
+			"sourceTree" = "<group>";
+		};
+		"94D53372889B0CB1C2CB0F93" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "WorkoutTests.swift";
+			"sourceTree" = "<group>";
+		};
+		"94B677173A808A2E27824D2A" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "folder.assetcatalog";
+			"path" = "Images.xcassets";
+			"sourceTree" = "<group>";
+		};
+		"9822BFE1E725E5201F47BCAF" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "folder";
+			"path" = "../app/src/main/assets";
+			"sourceTree" = "<group>";
+		};
+		"FE0A091FDBFB3E9C31B7A1BD" = {
+			"isa" = "PBXGroup";
+			"children" = ("BC29F9D0731BC91B321F5BEC", "0D14A5D4DC2854E5A838D821");
+			"sourceTree" = "<group>";
+			"name" = "Products";
+		};
+		"06AB10ED985CE75A95631C4F" = {
+			"isa" = "PBXGroup";
+			"children" = ("A96A6AAD3F67AD65ADC2D232", "94B677173A808A2E27824D2A");
+			"sourceTree" = "<group>";
+			"path" = "Formlog";
+		};
+		"A7133BD27C527B386B5D06EB" = {
+			"isa" = "PBXGroup";
+			"children" = ("94D53372889B0CB1C2CB0F93");
+			"sourceTree" = "<group>";
+			"path" = "FormlogUITests";
+		};
+		"6CE6C512EA433A7FC5C88416" = {
+			"isa" = "PBXGroup";
+			"children" = ("06AB10ED985CE75A95631C4F", "9822BFE1E725E5201F47BCAF", "A7133BD27C527B386B5D06EB", "FE0A091FDBFB3E9C31B7A1BD");
+			"sourceTree" = "<group>";
+		};
+		"E7B35A57A89BD16DBF8083A3" = {
+			"isa" = "XCBuildConfiguration";
+			"name" = "Debug";
+			"buildSettings" = {
+				"GENERATE_INFOPLIST_FILE" = "YES";
+				"CODE_SIGN_STYLE" = "Automatic";
+				"TARGETED_DEVICE_FAMILY" = "1";
+				"SUPPORTED_PLATFORMS" = "iphoneos iphonesimulator";
+				"PRODUCT_NAME" = "$(TARGET_NAME)";
+				"CURRENT_PROJECT_VERSION" = "1";
+				"MARKETING_VERSION" = "1.3";
+				"PRODUCT_BUNDLE_IDENTIFIER" = "com.ardor03.Formlog";
+				"ASSETCATALOG_COMPILER_APPICON_NAME" = "AppIcon";
+				"INFOPLIST_KEY_UILaunchScreen_Generation" = "YES";
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation" = "YES";
+				"INFOPLIST_KEY_LSApplicationCategoryType" = "public.app-category.healthcare-fitness";
+				"INFOPLIST_KEY_UISupportedInterfaceOrientations" = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+			};
+		};
+		"84A4D76C4E7EA5EA3AD64060" = {
+			"isa" = "XCBuildConfiguration";
+			"name" = "Release";
+			"buildSettings" = {
+				"GENERATE_INFOPLIST_FILE" = "YES";
+				"CODE_SIGN_STYLE" = "Automatic";
+				"TARGETED_DEVICE_FAMILY" = "1";
+				"SUPPORTED_PLATFORMS" = "iphoneos iphonesimulator";
+				"PRODUCT_NAME" = "$(TARGET_NAME)";
+				"CURRENT_PROJECT_VERSION" = "1";
+				"MARKETING_VERSION" = "1.3";
+				"PRODUCT_BUNDLE_IDENTIFIER" = "com.ardor03.Formlog";
+				"ASSETCATALOG_COMPILER_APPICON_NAME" = "AppIcon";
+				"INFOPLIST_KEY_UILaunchScreen_Generation" = "YES";
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation" = "YES";
+				"INFOPLIST_KEY_LSApplicationCategoryType" = "public.app-category.healthcare-fitness";
+				"INFOPLIST_KEY_UISupportedInterfaceOrientations" = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+			};
+		};
+		"E78B3D7915D23F0F37C6235F" = {
+			"isa" = "XCConfigurationList";
+			"buildConfigurations" = ("E7B35A57A89BD16DBF8083A3", "84A4D76C4E7EA5EA3AD64060");
+			"defaultConfigurationName" = "Release";
+			"defaultConfigurationIsVisible" = "0";
+		};
+		"11F11D067956310529ED9C62" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "A96A6AAD3F67AD65ADC2D232";
+		};
+		"5BBF89A67C53C7AC77AF82F0" = {
+			"isa" = "PBXSourcesBuildPhase";
+			"buildActionMask" = "2147483647";
+			"files" = ("11F11D067956310529ED9C62");
+			"runOnlyForDeploymentPostprocessing" = "0";
+		};
+		"534086C5F7BCF5F7689EC702" = {
+			"isa" = "PBXFrameworksBuildPhase";
+			"buildActionMask" = "2147483647";
+			"files" = ();
+			"runOnlyForDeploymentPostprocessing" = "0";
+		};
+		"1C9CB4441F9E99858C3BA92D" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "94B677173A808A2E27824D2A";
+		};
+		"6721179741A685BBFB7329BA" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "9822BFE1E725E5201F47BCAF";
+		};
+		"047D86B9E49A58C8019E20E6" = {
+			"isa" = "PBXResourcesBuildPhase";
+			"buildActionMask" = "2147483647";
+			"files" = ("1C9CB4441F9E99858C3BA92D", "6721179741A685BBFB7329BA");
+			"runOnlyForDeploymentPostprocessing" = "0";
+		};
+		"18BD3FDA4B41A7EB14C36930" = {
+			"isa" = "PBXNativeTarget";
+			"buildConfigurationList" = "E78B3D7915D23F0F37C6235F";
+			"buildPhases" = ("5BBF89A67C53C7AC77AF82F0", "534086C5F7BCF5F7689EC702", "047D86B9E49A58C8019E20E6");
+			"buildRules" = ();
+			"dependencies" = ();
+			"name" = "Formlog";
+			"productName" = "Formlog";
+			"productReference" = "BC29F9D0731BC91B321F5BEC";
+			"productType" = "com.apple.product-type.application";
+		};
+		"D799BAE6088A90139B415FCC" = {
+			"isa" = "PBXContainerItemProxy";
+			"containerPortal" = "98F54143AB4E86B28C3AFEE0";
+			"proxyType" = "1";
+			"remoteGlobalIDString" = "18BD3FDA4B41A7EB14C36930";
+			"remoteInfo" = "Formlog";
+		};
+		"DE58E2B17C19600779694943" = {
+			"isa" = "PBXTargetDependency";
+			"target" = "18BD3FDA4B41A7EB14C36930";
+			"targetProxy" = "D799BAE6088A90139B415FCC";
+		};
+		"74728B2AD711F8CC67ADB776" = {
+			"isa" = "XCBuildConfiguration";
+			"name" = "Debug";
+			"buildSettings" = {
+				"GENERATE_INFOPLIST_FILE" = "YES";
+				"CODE_SIGN_STYLE" = "Automatic";
+				"TARGETED_DEVICE_FAMILY" = "1";
+				"SUPPORTED_PLATFORMS" = "iphoneos iphonesimulator";
+				"PRODUCT_NAME" = "$(TARGET_NAME)";
+				"CURRENT_PROJECT_VERSION" = "1";
+				"MARKETING_VERSION" = "1.3";
+				"PRODUCT_BUNDLE_IDENTIFIER" = "com.ardor03.FormlogUITests";
+				"TEST_TARGET_NAME" = "Formlog";
+			};
+		};
+		"BBE4A2B96DC391390B5F8290" = {
+			"isa" = "XCBuildConfiguration";
+			"name" = "Release";
+			"buildSettings" = {
+				"GENERATE_INFOPLIST_FILE" = "YES";
+				"CODE_SIGN_STYLE" = "Automatic";
+				"TARGETED_DEVICE_FAMILY" = "1";
+				"SUPPORTED_PLATFORMS" = "iphoneos iphonesimulator";
+				"PRODUCT_NAME" = "$(TARGET_NAME)";
+				"CURRENT_PROJECT_VERSION" = "1";
+				"MARKETING_VERSION" = "1.3";
+				"PRODUCT_BUNDLE_IDENTIFIER" = "com.ardor03.FormlogUITests";
+				"TEST_TARGET_NAME" = "Formlog";
+			};
+		};
+		"24025965900C95985518768C" = {
+			"isa" = "XCConfigurationList";
+			"buildConfigurations" = ("74728B2AD711F8CC67ADB776", "BBE4A2B96DC391390B5F8290");
+			"defaultConfigurationName" = "Release";
+			"defaultConfigurationIsVisible" = "0";
+		};
+		"9D3AC43A1BC31846F0710097" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "94D53372889B0CB1C2CB0F93";
+		};
+		"F47C59C4F4DE95A5C96ED83E" = {
+			"isa" = "PBXSourcesBuildPhase";
+			"buildActionMask" = "2147483647";
+			"files" = ("9D3AC43A1BC31846F0710097");
+			"runOnlyForDeploymentPostprocessing" = "0";
+		};
+		"E1903C8552C3B0CC7D372557" = {
+			"isa" = "PBXFrameworksBuildPhase";
+			"buildActionMask" = "2147483647";
+			"files" = ();
+			"runOnlyForDeploymentPostprocessing" = "0";
+		};
+		"FF330E272B3D7682F7CE52AD" = {
+			"isa" = "PBXResourcesBuildPhase";
+			"buildActionMask" = "2147483647";
+			"files" = ();
+			"runOnlyForDeploymentPostprocessing" = "0";
+		};
+		"7E4B42527356FACBE3991142" = {
+			"isa" = "PBXNativeTarget";
+			"buildConfigurationList" = "24025965900C95985518768C";
+			"buildPhases" = ("F47C59C4F4DE95A5C96ED83E", "E1903C8552C3B0CC7D372557", "FF330E272B3D7682F7CE52AD");
+			"buildRules" = ();
+			"dependencies" = ("DE58E2B17C19600779694943");
+			"name" = "FormlogUITests";
+			"productName" = "FormlogUITests";
+			"productReference" = "0D14A5D4DC2854E5A838D821";
+			"productType" = "com.apple.product-type.bundle.ui-testing";
+		};
+		"89E1FD6268CC0F221A2BE178" = {
+			"isa" = "XCBuildConfiguration";
+			"name" = "Debug";
+			"buildSettings" = {
+				"SDKROOT" = "iphoneos";
+				"IPHONEOS_DEPLOYMENT_TARGET" = "16.0";
+				"SWIFT_VERSION" = "5.0";
+				"CLANG_ENABLE_MODULES" = "YES";
+				"CLANG_ENABLE_OBJC_ARC" = "YES";
+				"SWIFT_OPTIMIZATION_LEVEL" = "-Onone";
+			};
+		};
+		"E6DE6C99132752C914FEF632" = {
+			"isa" = "XCBuildConfiguration";
+			"name" = "Release";
+			"buildSettings" = {
+				"SDKROOT" = "iphoneos";
+				"IPHONEOS_DEPLOYMENT_TARGET" = "16.0";
+				"SWIFT_VERSION" = "5.0";
+				"CLANG_ENABLE_MODULES" = "YES";
+				"CLANG_ENABLE_OBJC_ARC" = "YES";
+				"SWIFT_OPTIMIZATION_LEVEL" = "-O";
+			};
+		};
+		"49EA05A46B1A86EA7E413B43" = {
+			"isa" = "XCConfigurationList";
+			"buildConfigurations" = ("89E1FD6268CC0F221A2BE178", "E6DE6C99132752C914FEF632");
+			"defaultConfigurationName" = "Release";
+			"defaultConfigurationIsVisible" = "0";
+		};
+		"98F54143AB4E86B28C3AFEE0" = {
+			"isa" = "PBXProject";
+			"attributes" = {
+				"LastUpgradeCheck" = "1600";
+				"TargetAttributes" = {
+					"7E4B42527356FACBE3991142" = {
+						"TestTargetID" = "18BD3FDA4B41A7EB14C36930";
+					};
+				};
+			};
+			"buildConfigurationList" = "49EA05A46B1A86EA7E413B43";
+			"compatibilityVersion" = "Xcode 14.0";
+			"developmentRegion" = "en";
+			"hasScannedForEncodings" = "0";
+			"knownRegions" = ("en", "Base");
+			"mainGroup" = "6CE6C512EA433A7FC5C88416";
+			"productRefGroup" = "FE0A091FDBFB3E9C31B7A1BD";
+			"projectDirPath" = "";
+			"projectRoot" = "";
+			"targets" = ("18BD3FDA4B41A7EB14C36930", "7E4B42527356FACBE3991142");
+		};
+	};
+	"rootObject" = "98F54143AB4E86B28C3AFEE0";
+}
