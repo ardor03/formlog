@@ -42,7 +42,9 @@ function saveSchedule(plan) {
   }
   const newPlans = Object.assign({}, state.plans);
   for (const date of dates) newPlans[date] = clone(plan);
-  const next = Object.assign({}, state, {plans: newPlans});
+  const workouts = state.workouts.slice();
+  rememberWorkout(workouts,plan);
+  const next = Object.assign({}, state, {plans: newPlans, workouts});
   try {
     localStorage.setItem(storageKey, JSON.stringify(next));
   } catch {

@@ -6,6 +6,8 @@ Each date holds one workout with any number of exercises. The first launch adds 
 
 ## Schedules and exercise imports
 
+In **Workouts**, create a named routine, enter exercises or import a CSV, and tap **Save to library**. Tap a saved workout to edit it. On **Plan**, select a date and tap **Choose workout** to use the routine that day. Each day gets its own copy. The app asks before replacing a planned workout and protects sessions already started or logged. Updating from v1.1 adds one library entry for each distinct planned routine.
+
 From **Plan**, tap **Create schedule**, name the workout, and choose a start date. Select **Once** for a single workout or **Weekly** to choose weekdays and the number of weeks. Saving adds a separate workout on each matching date. You can edit an individual day afterward. If a date already has a workout, the app shows the conflict before saving any dates.
 
 In a new schedule or an existing workout editor, tap **Import exercises**. Choose a CSV or text file, paste spreadsheet columns, or enter one exercise name per line. Tap **Add to workout**, review the exercises, then save. Sets, reps, and load default to 3, 10, and 0 kg when omitted.

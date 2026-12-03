@@ -36,7 +36,11 @@ function initialState(){
 const storageKey='formlog.v1';
 const saved=localStorage.getItem(storageKey);
 let state=saved?JSON.parse(saved):initialState();
-if(!saved)localStorage.setItem(storageKey,JSON.stringify(state));
+if(!state.workouts){
+  state.workouts=[];
+  for(const plan of Object.values(state.plans)) rememberWorkout(state.workouts,plan);
+  persist();
+}
 function persist(){localStorage.setItem(storageKey,JSON.stringify(state))}
 let selected=today(),tab='Plan',sheet='',edit=null,editingGoal=null,lastFocus=null,confirmAction=null,toastTimer;
 const metricLabels={workouts:'Workouts',sets:'Sets',reps:'Reps'};
@@ -84,7 +88,8 @@ function planView(){
       return `<button class="exercise" data-action="${log?'detail':draft?'session':'edit'}" data-index="${i}"><span class="tile ${['sage','peach','blue','lilac'][i%4]}">${icon(visual,25)}</span><span class="grow"><strong>${esc(ex.name)}</strong><span class="sub" style="display:block">${qty(ex.sets,'set')} × ${qty(ex.reps,'rep')}${ex.kg?' · '+ex.kg+' kg':''}</span></span>${icon('right',15)}</button>`;
     }).join('')+'</div>';
   }
-  return pageHead(fullDate(selected),'Training plan')+btn('create-schedule','Create schedule','secondary wide schedule-launch','plus')+weekView()+hero+list+section('Goal progress',btn('goals','All goals','text-btn','target'))+(state.goals.length?goalCard(state.goals[0]):btn('new-goal','Add a goal','secondary wide','plus'));
+  const controls='<div class="plan-actions">'+(!draft&&!log?btn('choose-workout','Choose workout','primary','dumbbell'):'')+btn('create-schedule','Create schedule','secondary','calendar')+'</div>';
+  return pageHead(fullDate(selected),'Training plan')+weekView()+controls+hero+list+section('Goal progress',btn('goals','All goals','text-btn','target'))+(state.goals.length?goalCard(state.goals[0]):btn('new-goal','Add a goal','secondary wide','plus'));
 }
 function goalsView(){
   const stats=totals(periodLogs('week'));
@@ -99,8 +104,8 @@ function historyView(){
   }).join('')||'<div class="empty"><strong>Your first workout goes here</strong>Open a workout in Plan, check off your sets, and finish it to see your log.</div>')+'</div>';
 }
 function render(){
-  $('#main').innerHTML=tab==='Plan'?planView():tab==='Goals'?goalsView():historyView();
-  $('#nav').innerHTML=['Plan','Goals','History'].map((name,i)=>`<button data-action="nav" data-tab="${name}" class="navitem ${name===tab?'active':''}" ${name===tab?'aria-current="page"':''}><span class="nav-icon">${icon(['plan','target','history'][i],21)}</span>${name}</button>`).join('');
+  $('#main').innerHTML=tab==='Plan'?planView():tab==='Workouts'?workoutsView():tab==='Goals'?goalsView():historyView();
+  $('#nav').innerHTML=['Plan','Workouts','Goals','History'].map((name,i)=>`<button data-action="nav" data-tab="${name}" class="navitem ${name===tab?'active':''}" ${name===tab?'aria-current="page"':''}><span class="nav-icon">${icon(['plan','dumbbell','target','history'][i],21)}</span>${name}</button>`).join('');
 }
 function goTab(name){tab=name;render();window.scrollTo(0,0)}
 function notify(message){
@@ -131,9 +136,10 @@ function numberField(label,field,value,min,max,step=1){
 function editor(initialIndex){
   const exercises=edit.exercises.map((ex,i)=>`<div class="editor-ex" data-ex="${i}"><div class="between"><span class="mini">Exercise ${i+1}</span><button class="icon-btn" type="button" aria-label="Remove exercise ${i+1}" data-action="remove-ex" data-index="${i}">${icon('trash',16)}</button></div>${textField('Exercise name','name',ex.name)}<div class="fields">${numberField('Sets','sets',ex.sets,1,50)}${numberField('Reps','reps',ex.reps,1,999)}${numberField('Load (kg)','kg',ex.kg,0,9999,.1)}</div></div>`).join('');
   const creating=Boolean(edit.schedule);
-  const title=creating?'Create schedule':state.plans[selected]?'Edit workout':'Add workout';
-  const dates=creating?scheduleFields(edit.schedule):`<p class="session-meta sub">${fullDate(selected)}</p>`;
-  openSheet('edit',title,`<form id="plan-form">${textField(creating?'Schedule name':'Workout name','title',edit.title,70)}${dates}${section('Exercises',btn('import-ex','Import exercises','text-btn','plus'))}${exercises}${btn('add-ex','Add exercise','secondary wide','plus')}<div class="actions">${!creating&&state.plans[selected]?btn('delete-plan','Delete workout','text-btn danger'):''}<button class="primary">${creating?'Save schedule':'Save workout'}</button></div></form>`);
+  const title=edit.library?(edit.id?'Edit saved workout':'Create saved workout'):creating?'Create schedule':state.plans[selected]?'Edit workout':'Add workout';
+  const dates=edit.library?'':creating?scheduleFields(edit.schedule):`<p class="session-meta sub">${fullDate(selected)}</p>`;
+  const remove=edit.library?(edit.id?btn('remove-saved','Remove from library','text-btn danger'):''):!creating&&state.plans[selected]?btn('delete-plan','Delete workout','text-btn danger'):'';
+  openSheet('edit',title,`<form id="plan-form">${textField(creating?'Schedule name':'Workout name','title',edit.title,70)}${dates}${section('Exercises',btn('import-ex','Import exercises','text-btn','plus'))}${exercises}${btn('add-ex','Add exercise','secondary wide','plus')}<div class="actions">${remove}<button class="primary">${edit.library?'Save to library':creating?'Save schedule':'Save workout'}</button></div></form>`);
   if(initialIndex!==undefined){const element=$('[data-ex="'+initialIndex+'"]');if(element)element.scrollIntoView({block:'center'})}
 }
 function readEdit(){
@@ -210,6 +216,12 @@ document.addEventListener('click',event=>{
     case 'goal':goalEditor(b.dataset.id);break;
     case 'new-goal':goalEditor(null);break;
     case 'edit':startEdit(b.dataset.index);break;
+    case 'choose-workout':chooseWorkout();break;
+    case 'new-saved':editSavedWorkout();break;
+    case 'save-day':editSavedWorkout(null,state.plans[selected]);break;
+    case 'edit-saved':editSavedWorkout(b.dataset.id);break;
+    case 'use-saved':assignWorkout(b.dataset.id);break;
+    case 'remove-saved':removeSavedWorkout();break;
     case 'create-schedule':newSchedule();break;
     case 'import-ex':readEdit();showImport();break;
     case 'add-ex':readEdit();edit.exercises.push(makeExercise());editor(edit.exercises.length-1);break;
@@ -259,7 +271,9 @@ document.addEventListener('submit',event=>{
       $('#error').textContent='Enter a workout name and at least one named exercise.';return;
     }
     const plan={title:edit.title,exercises:edit.exercises.map(ex=>makeExercise(ex.name.trim(),Number(ex.sets),Number(ex.reps),Number(ex.kg)))};
+    if(edit.library){saveLibraryWorkout(plan);return}
     if(edit.schedule){saveSchedule(plan);return}
+    if(!state.plans[selected]) rememberWorkout(state.workouts,plan);
     state.plans[selected]=plan;
     persist();closeSheet();render();notify('Workout scheduled');return;
   }
