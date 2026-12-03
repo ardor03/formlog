@@ -1,12 +1,17 @@
 package app.formlog.mobile;
 
 import android.app.Activity;
+import android.content.ActivityNotFoundException;
+import android.content.Intent;
 import android.content.res.AssetManager;
+import android.net.Uri;
 import android.os.Bundle;
 import android.view.View;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
 import android.webkit.WebView;
+import android.webkit.ValueCallback;
+import android.webkit.WebChromeClient;
 import android.webkit.WebViewClient;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
@@ -15,6 +20,8 @@ import java.util.Collections;
 public final class MainActivity extends Activity {
     private static final String ORIGIN = "https://formlog.invalid/";
     private WebView browser;
+    private static final int PICK_EXERCISES = 1;
+    private ValueCallback<Uri[]> pendingFile;
 
     @Override public void onCreate(Bundle saved) {
         super.onCreate(saved);
@@ -29,8 +36,35 @@ public final class MainActivity extends Activity {
         browser.getSettings().setAllowFileAccess(false);
         browser.getSettings().setAllowContentAccess(false);
         browser.setWebViewClient(new LocalAssets(getAssets()));
+        browser.setWebChromeClient(new WebChromeClient() {
+            @Override public boolean onShowFileChooser(WebView view, ValueCallback<Uri[]> callback,
+                                                       FileChooserParams params) {
+                if (pendingFile != null) pendingFile.onReceiveValue(null);
+                pendingFile = callback;
+                Intent picker = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+                picker.addCategory(Intent.CATEGORY_OPENABLE);
+                // Providers use several MIME types for CSV, including application/octet-stream.
+                picker.setType("*/*");
+                try {
+                    startActivityForResult(picker, PICK_EXERCISES);
+                } catch (ActivityNotFoundException e) {
+                    pendingFile = null;
+                    callback.onReceiveValue(null);
+                }
+                return true;
+            }
+        });
         setContentView(browser);
         browser.loadUrl(ORIGIN + "index.html");
+    }
+
+    @Override protected void onActivityResult(int request, int result, Intent data) {
+        super.onActivityResult(request, result, data);
+        if (request != PICK_EXERCISES || pendingFile == null) return;
+        Uri uri = result == RESULT_OK && data != null ? data.getData() : null;
+        ValueCallback<Uri[]> callback = pendingFile;
+        pendingFile = null;
+        callback.onReceiveValue(uri != null && "content".equals(uri.getScheme()) ? new Uri[]{uri} : null);
     }
 
     private static final class LocalAssets extends WebViewClient {

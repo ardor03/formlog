@@ -4,6 +4,18 @@ Formlog is an offline Android workout planner for Android 8.0 and later. Choose 
 
 Each date holds one workout with any number of exercises. The first launch adds an editable starter workout for today and a goal of three workouts per week. Weeks begin on Monday. App data stays on the device and is erased when the app is uninstalled.
 
+## Schedules and exercise imports
+
+From **Plan**, tap **Create schedule**, name the workout, and choose a start date. Select **Once** for a single workout or **Weekly** to choose weekdays and the number of weeks. Saving adds a separate workout on each matching date. You can edit an individual day afterward. If a date already has a workout, the app shows the conflict before saving any dates.
+
+In a new schedule or an existing workout editor, tap **Import exercises**. Choose a CSV or text file, paste spreadsheet columns, or enter one exercise name per line. Tap **Add to workout**, review the exercises, then save. Sets, reps, and load default to 3, 10, and 0 kg when omitted.
+
+```csv
+name,sets,reps,kg
+Goblet squat,3,10,12.5
+Push-up,3,8,0
+```
+
 ## Build
 
 Open this folder in Android Studio with Android SDK Platform 34 and JDK 17. Sync the project, then run the app on a device or build the debug APK. The project uses Android Gradle Plugin 8.5.2 and Gradle 8.7.

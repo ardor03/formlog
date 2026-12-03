@@ -84,7 +84,7 @@ function planView(){
       return `<button class="exercise" data-action="${log?'detail':draft?'session':'edit'}" data-index="${i}"><span class="tile ${['sage','peach','blue','lilac'][i%4]}">${icon(visual,25)}</span><span class="grow"><strong>${esc(ex.name)}</strong><span class="sub" style="display:block">${qty(ex.sets,'set')} × ${qty(ex.reps,'rep')}${ex.kg?' · '+ex.kg+' kg':''}</span></span>${icon('right',15)}</button>`;
     }).join('')+'</div>';
   }
-  return pageHead(fullDate(selected),'Training plan')+weekView()+hero+list+section('Goal progress',btn('goals','All goals','text-btn','target'))+(state.goals.length?goalCard(state.goals[0]):btn('new-goal','Add a goal','secondary wide','plus'));
+  return pageHead(fullDate(selected),'Training plan')+btn('create-schedule','Create schedule','secondary wide schedule-launch','plus')+weekView()+hero+list+section('Goal progress',btn('goals','All goals','text-btn','target'))+(state.goals.length?goalCard(state.goals[0]):btn('new-goal','Add a goal','secondary wide','plus'));
 }
 function goalsView(){
   const stats=totals(periodLogs('week'));
@@ -130,11 +130,18 @@ function numberField(label,field,value,min,max,step=1){
 }
 function editor(initialIndex){
   const exercises=edit.exercises.map((ex,i)=>`<div class="editor-ex" data-ex="${i}"><div class="between"><span class="mini">Exercise ${i+1}</span><button class="icon-btn" type="button" aria-label="Remove exercise ${i+1}" data-action="remove-ex" data-index="${i}">${icon('trash',16)}</button></div>${textField('Exercise name','name',ex.name)}<div class="fields">${numberField('Sets','sets',ex.sets,1,50)}${numberField('Reps','reps',ex.reps,1,999)}${numberField('Load (kg)','kg',ex.kg,0,9999,.1)}</div></div>`).join('');
-  openSheet('edit',state.plans[selected]?'Edit workout':'Add workout',`<p class="session-meta sub">${fullDate(selected)}</p><form id="plan-form">${textField('Workout name','title',edit.title,70)}${exercises}${btn('add-ex','Add exercise','secondary wide','plus')}<div class="actions">${state.plans[selected]?btn('delete-plan','Delete workout','text-btn danger'):''}<button class="primary">Save workout</button></div></form>`);
+  const creating=Boolean(edit.schedule);
+  const title=creating?'Create schedule':state.plans[selected]?'Edit workout':'Add workout';
+  const dates=creating?scheduleFields(edit.schedule):`<p class="session-meta sub">${fullDate(selected)}</p>`;
+  openSheet('edit',title,`<form id="plan-form">${textField(creating?'Schedule name':'Workout name','title',edit.title,70)}${dates}${section('Exercises',btn('import-ex','Import exercises','text-btn','plus'))}${exercises}${btn('add-ex','Add exercise','secondary wide','plus')}<div class="actions">${!creating&&state.plans[selected]?btn('delete-plan','Delete workout','text-btn danger'):''}<button class="primary">${creating?'Save schedule':'Save workout'}</button></div></form>`);
   if(initialIndex!==undefined){const element=$('[data-ex="'+initialIndex+'"]');if(element)element.scrollIntoView({block:'center'})}
 }
 function readEdit(){
   edit.title=$('[data-field="title"]').value;
+  if(edit.schedule){
+    edit.schedule={date:$('#schedule-date').value,weekly:$('#schedule-repeat').value==='weekly',
+      weeks:$('#schedule-weeks').value,days:Array.from(document.querySelectorAll('[name="weekday"]:checked'),input=>Number(input.value))};
+  }
   edit.exercises=Array.from(document.querySelectorAll('[data-ex]'),el=>{
     const val=field=>el.querySelector('[data-field="'+field+'"]').value;
     return makeExercise(val('name'),val('sets'),val('reps'),val('kg'));
@@ -182,6 +189,7 @@ function calendar(){
   openSheet('calendar','Choose a day',`<form id="date-form"><label>Workout date<input id="jump-date" type="date" required value="${selected}" min="1900-01-01" max="9998-12-31"></label><div class="actions">${btn('today','Today','secondary')}<button class="primary">Open day</button></div></form>`);
 }
 function goBack(){
+  if(sheet==='import'){editor();return true}
   if(sheet==='confirm'){const back=confirmAction.back;confirmAction=null;back();return true}
   if(sheet){closeSheet();return true}
   if(tab!=='Plan'){goTab('Plan');return true}
@@ -202,6 +210,8 @@ document.addEventListener('click',event=>{
     case 'goal':goalEditor(b.dataset.id);break;
     case 'new-goal':goalEditor(null);break;
     case 'edit':startEdit(b.dataset.index);break;
+    case 'create-schedule':newSchedule();break;
+    case 'import-ex':readEdit();showImport();break;
     case 'add-ex':readEdit();edit.exercises.push(makeExercise());editor(edit.exercises.length-1);break;
     case 'remove-ex':readEdit();edit.exercises.splice(Number(b.dataset.index),1);editor();break;
     case 'delete-plan':readEdit();ask('Delete workout?','This removes the scheduled workout for '+compactDate(selected)+'.','Delete workout',()=>{
@@ -248,7 +258,9 @@ document.addEventListener('submit',event=>{
     if(!edit.title||!edit.exercises.length||edit.exercises.some(ex=>!ex.name.trim())){
       $('#error').textContent='Enter a workout name and at least one named exercise.';return;
     }
-    state.plans[selected]={title:edit.title,exercises:edit.exercises.map(ex=>makeExercise(ex.name.trim(),Number(ex.sets),Number(ex.reps),Number(ex.kg)))};
+    const plan={title:edit.title,exercises:edit.exercises.map(ex=>makeExercise(ex.name.trim(),Number(ex.sets),Number(ex.reps),Number(ex.kg)))};
+    if(edit.schedule){saveSchedule(plan);return}
+    state.plans[selected]=plan;
     persist();closeSheet();render();notify('Workout scheduled');return;
   }
   if(event.target.id==='goal-form'){
@@ -263,7 +275,7 @@ document.addEventListener('submit',event=>{
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&goBack()){e.preventDefault();return}
   if(e.key!=='Tab'||!sheet)return;
-  const nodes=Array.from($('#overlay').querySelectorAll('input,select,button'));
+  const nodes=Array.from($('#overlay').querySelectorAll('input,select,button,textarea')).filter(el=>!el.disabled&&el.getClientRects().length);
   if(e.shiftKey&&document.activeElement===nodes[0]){e.preventDefault();nodes[nodes.length-1].focus()}
   else if(!e.shiftKey&&document.activeElement===nodes[nodes.length-1]){e.preventDefault();nodes[0].focus()}
 });
