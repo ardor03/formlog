@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'">
+  <title>Formlog</title>
+  <link rel="stylesheet" href="app.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div id="shell">
+    <header><div class="wordmark"><span class="brand-icon" aria-hidden="true"><i></i></span>Formlog</div><button class="icon-btn" data-action="calendar" aria-label="Choose a date" id="calendar"></button></header>
+    <main id="main"></main>
+    <nav id="nav" aria-label="Main navigation"></nav>
+  </div>
+  <div id="overlay" hidden></div>
+  <div id="toast" role="status"></div>
+</body>
+</html>

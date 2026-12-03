@@ -1,0 +1,13 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'app.formlog.mobile'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'app.formlog.mobile'
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+    }
+}
