@@ -18,6 +18,10 @@ Goblet squat,3,10,12.5
 Push-up,3,8,0
 ```
 
+## Export workout history
+
+Open **History → Export history (CSV)** and choose where to save the file. It includes every completed workout on this device, with one row per logged set in date order. Each row contains the date, workout name, exercise number and name, logged set number, reps, and weight in kilograms. Exercise and set numbers start at 1.
+
 ## Build
 
 Open this folder in Android Studio with Android SDK Platform 34 and JDK 17. Sync the project, then run the app on a device or build the debug APK. The project uses Android Gradle Plugin 8.5.2 and Gradle 8.7.

@@ -98,10 +98,52 @@ function goalsView(){
 }
 function historyView(){
   const dates=Object.keys(state.logs).sort().reverse();
-  return pageHead('Workout log','History')+'<div class="history-list">'+(dates.map(date=>{
+  const exportButton='<button type="button" class="secondary wide history-export" data-action="export-history" '+(dates.length?'':'disabled')+'>Export history (CSV)</button>';
+  return pageHead('Workout log','History')+exportButton+'<div class="history-list">'+(dates.map(date=>{
     const log=state.logs[date],t=totals([log]);
     return `<button data-action="detail" data-date="${date}" class="entry"><div class="between"><div class="grow"><p class="eyebrow">${format(date,{month:'short',day:'numeric',year:'numeric'})}</p><h3>${esc(log.title)}</h3><p class="sub">${qty(t.sets,'set')} · ${qty(t.reps,'rep')}</p></div>${icon('right',18)}</div></button>`;
   }).join('')||'<div class="empty"><strong>Your first workout goes here</strong>Open a workout in Plan, check off your sets, and finish it to see your log.</div>')+'</div>';
+}
+function historyCsv(logs){
+  function textCell(value){
+    let text=String(value);
+    if (/^\s*[=+@-]|^[\t\r\n]/.test(text)) text="'"+text;
+    return '"'+text.replace(/"/g,'""')+'"';
+  }
+  const lines=['date,workout,exercise_number,exercise,logged_set,reps,kg'];
+  for(const date of Object.keys(logs).sort()){
+    const workout=logs[date];
+    workout.exercises.forEach((exercise,i)=>{
+      exercise.sets.forEach((set,j)=>{
+        lines.push([date,textCell(workout.title),i+1,textCell(exercise.name),j+1,set.reps,set.kg].join(','));
+      });
+    });
+  }
+  return '\uFEFF'+lines.join('\r\n')+'\r\n';
+}
+function exportHistory(){
+  if(!Object.keys(state.logs).length)return;
+  if(window.FormlogExport){
+    window.FormlogExport.chooseDestination();
+    return;
+  }
+  const file=new Blob([historyCsv(state.logs)],{type:'text/csv;charset=utf-8'});
+  const url=URL.createObjectURL(file);
+  const link=document.createElement('a');
+  link.href=url;link.download='Formlog-history-'+today()+'.csv';
+  document.body.appendChild(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function writeAndroidHistory(){
+  const csv=historyCsv(state.logs);
+  // Keep individual WebView bridge messages small even for years of history.
+  for(let start=0;start<csv.length;){
+    let end=Math.min(start+32768,csv.length);
+    const lastUnit=csv.charCodeAt(end-1);
+    if(end<csv.length&&lastUnit>=0xd800&&lastUnit<=0xdbff)end--;
+    FormlogExport.writeHistory(csv.slice(start,end),start===0,end===csv.length);
+    start=end;
+  }
 }
 function render(){
   $('#main').innerHTML=tab==='Plan'?planView():tab==='Workouts'?workoutsView():tab==='Goals'?goalsView():historyView();
@@ -254,6 +296,7 @@ document.addEventListener('click',event=>{
     case 'confirm':{const run=confirmAction.run;confirmAction=null;run();break}
     case 'cancel-confirm':goBack();break;
     case 'detail':detail(b.dataset.date||selected);break;
+    case 'export-history':exportHistory();break;
   }
 });
 document.addEventListener('input',event=>{

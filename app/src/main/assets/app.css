@@ -68,3 +68,4 @@ label{display:block;font-size:13px;font-weight:600;margin-bottom:13px}input,sele
 .weekdays input:checked+span{background:var(--ink);color:white}
 .weekdays input:focus-visible+span{outline:3px solid #57824a}
 #exercise-rows{display:block;width:100%;margin-top:6px;border:1px solid #b7c4b4;border-radius:8px;padding:10px;background:var(--card);font:16px/1.45 monospace;color:var(--ink);resize:vertical}
+.history-export{margin-bottom:16px}
