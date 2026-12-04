@@ -8,9 +8,9 @@ Each date holds one workout with any number of exercises. The first launch adds 
 
 Formlog on the iPhone simulator, using the starter workout.
 
-| Training plan | Saved workouts |
-| --- | --- |
-| [![Training plan with a scheduled full-body workout](docs/screenshots/plan.png)](docs/screenshots/plan.png) | [![Saved workout library with the full-body routine](docs/screenshots/workouts.png)](docs/screenshots/workouts.png) |
+| Training plan | Saved workouts | Workout history |
+| --- | --- | --- |
+| [![Training plan with a scheduled full-body workout](docs/screenshots/plan.png)](docs/screenshots/plan.png) | [![Saved workout library with the full-body routine](docs/screenshots/workouts.png)](docs/screenshots/workouts.png) | [![History showing one logged set of ten reps and the CSV export button](docs/screenshots/history.png)](docs/screenshots/history.png) |
 
 ## Schedules and exercise imports
 
