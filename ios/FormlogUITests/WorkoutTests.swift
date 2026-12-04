@@ -19,7 +19,7 @@ final class WorkoutTests: XCTestCase {
         capture("workouts")
         app.buttons["Plan"].tap()
         start.tap()
-        let firstSet = app.buttons.matching(NSPredicate(format: "label CONTAINS[c] %@", "Goblet squat set 1 complete")).firstMatch
+        let firstSet = app.switches["Mark Goblet squat set 1 complete"]
         XCTAssertTrue(firstSet.waitForExistence(timeout: 8))
         firstSet.tap()
         let finish = app.buttons["Finish workout"]
