@@ -4,6 +4,14 @@ Formlog is an offline workout planner for Android 8.0+ and iPhone with iOS 16+. 
 
 Each date holds one workout with any number of exercises. The first launch adds an editable starter workout for today and a goal of three workouts per week. Weeks begin on Monday. App data stays on the device and is erased when the app is uninstalled.
 
+## Screenshots
+
+Formlog on the iPhone simulator, using the starter workout.
+
+| Training plan | Saved workouts |
+| --- | --- |
+| [![Training plan with a scheduled full-body workout](docs/screenshots/plan.png)](docs/screenshots/plan.png) | [![Saved workout library with the full-body routine](docs/screenshots/workouts.png)](docs/screenshots/workouts.png) |
+
 ## Schedules and exercise imports
 
 In **Workouts**, create a named routine, enter exercises or import a CSV, and tap **Save to library**. Tap a saved workout to edit it. On **Plan**, select a date and tap **Choose workout** to use the routine that day. Each day gets its own copy. The app asks before replacing a planned workout and protects sessions already started or logged. Updating from v1.1 adds one library entry for each distinct planned routine.
