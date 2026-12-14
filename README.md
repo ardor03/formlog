@@ -14,7 +14,7 @@ Formlog on the iPhone simulator, using the starter workout.
 
 ## Schedules and exercise imports
 
-In **Workouts**, create a named routine, enter exercises or import a CSV, and tap **Save to library**. Tap a saved workout to edit it. On **Plan**, select a date and tap **Choose workout** to use the routine that day. Each day gets its own copy. The app asks before replacing a planned workout and protects sessions already started or logged. Updating from v1.1 adds one library entry for each distinct planned routine.
+In **Workouts**, create a named routine, enter exercises or import a CSV, and tap **Save to library**. Tap a saved workout to edit it. On **Plan**, select a date and tap **Choose workout** to use the routine that day. Editing a linked day also updates the saved workout the next time you choose it. Clear **Also update saved workout for future use** for a one-day change. Previously scheduled days keep their own copies. The app asks before replacing a planned workout and protects sessions already started or logged. Updating from v1.1 adds one library entry for each distinct planned routine.
 
 From **Plan**, tap **Create schedule**, name the workout, and choose a start date. Select **Once** for a single workout or **Weekly** to choose weekdays and the number of weeks. Saving adds a separate workout on each matching date. You can edit an individual day afterward. If a date already has a workout, the app shows the conflict before saving any dates.
 

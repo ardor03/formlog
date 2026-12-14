@@ -69,3 +69,6 @@ label{display:block;font-size:13px;font-weight:600;margin-bottom:13px}input,sele
 .weekdays input:focus-visible+span{outline:3px solid #57824a}
 #exercise-rows{display:block;width:100%;margin-top:6px;border:1px solid #b7c4b4;border-radius:8px;padding:10px;background:var(--card);font:16px/1.45 monospace;color:var(--ink);resize:vertical}
 .history-export{margin-bottom:16px}
+
+label:has(#update-library){display:flex;align-items:center;gap:8px;margin-top:12px;min-height:44px}
+#update-library{width:20px;height:20px;min-height:0;margin:0;accent-color:var(--pine)}

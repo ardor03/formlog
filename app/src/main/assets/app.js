@@ -41,6 +41,11 @@ if(!state.workouts){
   for(const plan of Object.values(state.plans)) rememberWorkout(state.workouts,plan);
   persist();
 }
+if (!state.workoutLinksMigrated) {
+  linkLegacyPlans(state.plans, state.workouts);
+  state.workoutLinksMigrated = true;
+  persist();
+}
 function persist(){localStorage.setItem(storageKey,JSON.stringify(state))}
 let selected=today(),tab='Plan',sheet='',edit=null,editingGoal=null,lastFocus=null,confirmAction=null,toastTimer;
 const metricLabels={workouts:'Workouts',sets:'Sets',reps:'Reps'};
@@ -180,11 +185,14 @@ function editor(initialIndex){
   const creating=Boolean(edit.schedule);
   const title=edit.library?(edit.id?'Edit saved workout':'Create saved workout'):creating?'Create schedule':state.plans[selected]?'Edit workout':'Add workout';
   const dates=edit.library?'':creating?scheduleFields(edit.schedule):`<p class="session-meta sub">${fullDate(selected)}</p>`;
+  const reuse = edit.workoutId && state.workouts.some(w => w.id === edit.workoutId)
+    ? `<label><input type="checkbox" id="update-library" ${edit.updateLibrary === false ? '' : 'checked'}> Also update saved workout for future use</label>` : '';
   const remove=edit.library?(edit.id?btn('remove-saved','Remove from library','text-btn danger'):''):!creating&&state.plans[selected]?btn('delete-plan','Delete workout','text-btn danger'):'';
-  openSheet('edit',title,`<form id="plan-form">${textField(creating?'Schedule name':'Workout name','title',edit.title,70)}${dates}${section('Exercises',btn('import-ex','Import exercises','text-btn','plus'))}${exercises}${btn('add-ex','Add exercise','secondary wide','plus')}<div class="actions">${remove}<button class="primary">${edit.library?'Save to library':creating?'Save schedule':'Save workout'}</button></div></form>`);
+  openSheet('edit',title,`<form id="plan-form">${textField(creating?'Schedule name':'Workout name','title',edit.title,70)}${dates}${section('Exercises',btn('import-ex','Import exercises','text-btn','plus'))}${exercises}${btn('add-ex','Add exercise','secondary wide','plus')}${reuse}<div class="actions">${remove}<button class="primary">${edit.library?'Save to library':creating?'Save schedule':'Save workout'}</button></div></form>`);
   if(initialIndex!==undefined){const element=$('[data-ex="'+initialIndex+'"]');if(element)element.scrollIntoView({block:'center'})}
 }
 function readEdit(){
+  if ($('#update-library')) edit.updateLibrary = $('#update-library').checked;
   edit.title=$('[data-field="title"]').value;
   if(edit.schedule){
     edit.schedule={date:$('#schedule-date').value,weekly:$('#schedule-repeat').value==='weekly',
@@ -316,7 +324,13 @@ document.addEventListener('submit',event=>{
     const plan={title:edit.title,exercises:edit.exercises.map(ex=>makeExercise(ex.name.trim(),Number(ex.sets),Number(ex.reps),Number(ex.kg)))};
     if(edit.library){saveLibraryWorkout(plan);return}
     if(edit.schedule){saveSchedule(plan);return}
-    if(!state.plans[selected]) rememberWorkout(state.workouts,plan);
+    const savedWorkout = state.workouts.find(w => w.id === edit.workoutId);
+    if (savedWorkout) {
+      plan.workoutId = savedWorkout.id;
+      if (edit.updateLibrary) Object.assign(savedWorkout, {title:plan.title, exercises:clone(plan.exercises)});
+    } else if (!state.plans[selected]) {
+      plan.workoutId = rememberWorkout(state.workouts,plan).id;
+    }
     state.plans[selected]=plan;
     persist();closeSheet();render();notify('Workout scheduled');return;
   }

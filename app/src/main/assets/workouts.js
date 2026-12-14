@@ -13,6 +13,16 @@ function rememberWorkout(library, plan) {
   return workout;
 }
 
+function linkLegacyPlans(plans, library) {
+  for (const plan of Object.values(plans)) {
+    if (plan.workoutId) continue;
+    const named = library.filter(workout => workout.title === plan.title);
+    const exact = named.filter(workout => sameWorkout(workout, plan));
+    const matches = exact.length ? exact : named;
+    if (matches.length === 1) plan.workoutId = matches[0].id;
+  }
+}
+
 function workoutList(action) {
   if (!state.workouts.length) return '<p class="empty">Save your first workout to choose it on any training day.</p>';
   return '<div class="history-list">' + state.workouts.map(workout => {
@@ -66,7 +76,7 @@ function assignWorkout(id) {
   if (!workout || state.drafts[selected] || state.logs[selected]) return;
   const plan = state.plans[selected];
   function assign() {
-    state.plans[selected] = {title:workout.title, exercises:clone(workout.exercises)};
+    state.plans[selected] = {workoutId:id, title:workout.title, exercises:clone(workout.exercises)};
     persist(); closeSheet(); render(); notify('Workout selected for '+compactDate(selected));
   }
   if (plan && !sameWorkout(plan,workout)) {
