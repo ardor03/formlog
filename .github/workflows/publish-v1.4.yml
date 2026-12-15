@@ -1,0 +1,24 @@
+name: Publish Formlog v1.4
+on:
+  push:
+    branches: ['publish/v1.4']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify and publish Android update
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd distribution
+          echo '50f3148eee106ff2eb723a813a39dc24faf88d865739e1185aef9317b0b2da80  Formlog.apk' | sha256sum --check
+          if ! gh release view v1.4 >/dev/null 2>&1; then
+            gh release create v1.4 Formlog.apk exercise-template.csv --target 017b206d829d46f9d1482ab2b5e3617d1e7eaddc --title 'Formlog v1.4' --notes 'Editing a linked calendar workout now updates your saved routine for future use. Clear the update option for a one-day variation. Install Formlog.apk over your existing Android app to keep your history.'
+          fi
+          mkdir downloaded
+          gh release download v1.4 --dir downloaded --pattern Formlog.apk --pattern exercise-template.csv
+          cmp Formlog.apk downloaded/Formlog.apk
+          cmp exercise-template.csv downloaded/exercise-template.csv
